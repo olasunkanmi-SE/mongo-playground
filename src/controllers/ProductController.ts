@@ -11,7 +11,7 @@ import {
 export class ProductController {
   constructor(
     @inject(TYPES.ProductSearchService)
-    private productSearchService: IProductSearchService
+    private readonly productSearchService: IProductSearchService
   ) {}
 
   @httpGet('/')
@@ -105,6 +105,7 @@ export class ProductController {
       res.status(500).json({
         success: false,
         message: 'Error retrieving product',
+        error: error instanceof Error ? error.message : 'Unknown error',
       });
     }
   }
